@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', 'Space Grotesk', system-ui, sans-serif;
+    @apply bg-[#0a0a0f] text-slate-100;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    @apply bg-accent-indigo/80 text-white;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.5);
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-indigo via-accent-purple to-accent-pink;
+    background-size: 200% 200%;
+    animation: gradient 8s ease infinite;
+  }
+
+  .glass-card {
+    @apply bg-[#161628]/70 backdrop-blur-xl border border-white/[0.08] rounded-2xl;
+  }
+
+  .glass-input {
+    @apply bg-white/[0.04] border border-white/[0.08] rounded-xl text-slate-100 placeholder-slate-500
+           focus:outline-none focus:border-accent-indigo/50 focus:shadow-[0_0_0_4px_rgba(99,102,241,0.1)]
+           transition-all duration-300;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-indigo/10;
+  }
+
+  .gradient-btn {
+    @apply bg-gradient-to-r from-accent-indigo to-accent-purple text-white font-semibold
+           rounded-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-indigo/30;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
